@@ -1,0 +1,6 @@
+mach create "banc"
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
+emulation CreateServerSocketTerminal 3456 "term" false
+connector Connect sysbus.usart2 term
+sysbus LoadELF @firmware.elf
+start
